@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard | Water System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f0f7ff;margin:0}
+header{background:#111827;color:white;padding:18px;text-align:center}
+.wrap{max-width:900px;margin:auto;padding:15px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stat{background:white;padding:15px;border-radius:12px;width:130px;text-align:center;box-shadow:0 2px 5px #ddd}
+.stat h2{margin:5px 0;color:#007bff}
+table{width:100%;background:white;border-collapse:collapse;border-radius:10px;overflow:hidden;margin-top:15px}
+th{background:#007bff;color:white;padding:12px;text-align:left}
+td{padding:12px;border-bottom:1px solid #eee;font-size:14px}
+select,button{padding:8px;border-radius:6px;border:1px solid #ddd}
+button{background:#007bff;color:white;border:none;cursor:pointer}
+.badge{padding:4px 10px;border-radius:20px;color:white;font-size:12px}
+.pending{background:#ffaa00}.progress{background:#007bff}.done{background:#25D366}
+a{color:#007bff}
+</style>
+</head>
+<body>
+<header><h2>🛠️ Admin Dashboard</h2><p>Water Supply Fault Management - Admin Panel</p></header>
+<div class="wrap">
+<div class="stats">
+<div class="stat"><h2>24</h2><p>Total Faults</p></div>
+<div class="stat"><h2>8</h2><p>Pending</p></div>
+<div class="stat"><h2>6</h2><p>In Progress</p></div>
+<div class="stat"><h2>10</h2><p>Fixed</p></div>
+<div class="stat"><h2>5</h2><p>Technicians</p></div>
+</div>
+
+<h3>All Reported Faults</h3>
+<table>
+<tr><th>ID</th><th>Fault</th><th>Location</th><th>Customer</th><th>Status</th><th>Assign To</th><th>Action</th></tr>
+<tr><td>#001</td><td>Burst Pipe</td><td>Nchiru Market</td><td>Oliver K.</td><td><span class="badge pending">PENDING</span></td><td><select><option>Select...</option><option>John Mwenda</option><option>Mary Wanjiru</option><option>Peter K.</option></select></td><td><button onclick="assign(this)">Assign</button></td></tr>
+<tr><td>#002</td><td>No Water</td><td>Gakoromone</td><td>Jane M.</td><td><span class="badge progress">IN PROGRESS</span></td><td>John Mwenda</td><td><button>View</button></td></tr>
+<tr><td>#003</td><td>Dirty Water</td><td>Makutano</td><td>David O.</td><td><span class="badge pending">PENDING</span></td><td><select><option>Select...</option><option>John Mwenda</option><option>Mary Wanjiru</option></select></td><td><button onclick="assign(this)">Assign</button></td></tr>
+<tr><td>#004</td><td>Leaking Meter</td><td>Nkubu</td><td>Sarah N.</td><td><span class="badge done">FIXED</span></td><td>Mary Wanjiru</td><td><button>Report</button></td></tr>
+</table>
+
+<p id="msg" style="color:green;font-weight:bold;text-align:center"></p>
+<p style="text-align:center"><a href="index.html">Home</a> | <a href="technician.html">Technician View →</a> | <a href="dashboard.html">Customer View →</a></p>
+</div>
+<script>
+function assign(btn){
+  btn.innerText='Assigned ✅';
+  btn.style.background='#25D366';
+  document.getElementById('msg').innerText='✅ Technician Assigned Successfully! SMS sent to customer.';
+}
+</script>
+</body>
+</html>
