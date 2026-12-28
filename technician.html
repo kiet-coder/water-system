@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Technician Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f0f7ff;margin:0}
+header{background:#059669;color:white;padding:18px;text-align:center}
+.wrap{max-width:700px;margin:auto;padding:15px}
+.job{background:white;padding:18px;margin:12px 0;border-radius:12px;border-left:6px solid #ffaa00;box-shadow:0 2px 5px #ddd}
+.job.done{border-left-color:#25D366}
+button{padding:10px 15px;border:none;border-radius:8px;color:white;cursor:pointer;margin:5px 5px 0 0}
+.start{background:#007bff}.finish{background:#25D366}
+a{color:#007bff}
+</style>
+</head>
+<body>
+<header><h2>👨‍🔧 Welcome, John Mwenda</h2><p>Technician Dashboard - My Assigned Jobs</p></header>
+<div class="wrap">
+<h3>My Jobs (3)</h3>
+
+<div class="job" id="job1">
+<b>Job #002 - No Water Supply</b>
+<p>📍 Location: Gakoromone, Near Stage<br>👤 Customer: Jane M. - 0712345678<br>📝 Description: No water for 2 days, whole estate affected<br>📅 Assigned: 28 Nov 2026</p>
+<p>Status: <b id="s1">IN PROGRESS</b></p>
+<button class="finish" onclick="finishJob('job1','s1')">Mark as Fixed ✅</button>
+<button style="background:#666" onclick="alert('Calling customer...')">Call Customer 📞</button>
+</div>
+
+<div class="job" id="job2">
+<b>Job #005 - Burst Pipe</b>
+<p>📍 Location: Nchiru Market<br>👤 Customer: Oliver K. - 0798765432<br>📝 Description: Big burst, water flooding road</p>
+<p>Status: <b id="s2">ASSIGNED</b></p>
+<button class="start" onclick="document.getElementById('s2').innerText='IN PROGRESS'; this.innerText='Started ▶'">Start Job ▶</button>
+<button class="finish" onclick="finishJob('job2','s2')">Mark as Fixed ✅</button>
+</div>
+
+<div class="job done">
+<b>Job #004 - Leaking Meter ✅</b>
+<p>📍 Location: Nkubu | Fixed on 25 Nov 2026<br>⭐ Customer Rating: 5/5 - "Very fast, thank you!"</p>
+</div>
+
+<p style="text-align:center"><a href="admin.html">← Admin View</a> | <a href="index.html">Home</a></p>
+</div>
+<script>
+function finishJob(jobId, statusId){
+  document.getElementById(jobId).className='job done';
+  document.getElementById(statusId).innerText='FIXED ✅';
+  alert('✅ Job Marked as FIXED! Customer will be notified.');
+}
+</script>
+</body>
+</html>
